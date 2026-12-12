@@ -73,7 +73,13 @@ class MainActivity : AppCompatActivity() {
             else
                 try {
                     // 尋找相同書名的紀錄並更新price欄位的值
-                    dbrw.execSQL("UPDATE myTable SET price = ${edPrice.text} WHERE book LIKE '${edBook.text}'")
+                    dbrw.execSQL(
+                        "UPDATE myTable SET price = ? WHERE book = ?",
+                        arrayOf(
+                            edPrice.text.toString(),
+                            edBook.text.toString()
+                        )
+                    )
                     showToast("更新:${edBook.text},價格:${edPrice.text}")
                     cleanEditText()
                 } catch (e: Exception) {
